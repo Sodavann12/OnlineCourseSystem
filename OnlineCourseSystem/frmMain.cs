@@ -35,15 +35,20 @@ namespace OnlineCourseSystem.Forms
             }
         }
 
-        // TODO: wire these up once the matching forms are built by teammates
         private void btnStudents_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Student management form is not built yet.");
+            using (var f = new frmPerson("Student"))
+            {
+                f.ShowDialog();
+            }
         }
 
         private void btnInstructors_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Instructor management form is not built yet.");
+            using (var f = new frmPerson("Instructor"))
+            {
+                f.ShowDialog();
+            }
         }
 
         private void btnEnrollments_Click(object sender, EventArgs e)
