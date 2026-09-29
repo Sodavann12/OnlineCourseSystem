@@ -8,6 +8,9 @@ namespace OnlineCourseSystem.Forms
     {
         private readonly Admin _currentUser;
 
+        // Set when the user clicks Logout, so the login screen knows to reappear.
+        public bool LoggedOut { get; private set; }
+
         public frmMain(Admin admin)
         {
             InitializeComponent();
@@ -64,6 +67,7 @@ namespace OnlineCourseSystem.Forms
             if (MessageBox.Show("Log out?", "Confirm",
                     MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
+                LoggedOut = true;
                 this.Close();
             }
         }

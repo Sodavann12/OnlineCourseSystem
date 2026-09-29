@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Windows.Forms;
 using OnlineCourseSystem.Data;
 using OnlineCourseSystem.Models;
@@ -35,17 +35,50 @@ namespace OnlineCourseSystem.Forms
                 return;
             }
 
-            var admin = new Admin
-            {
-                UserID = Convert.ToInt32(row["UserID"]),
-                FullName = row["FullName"].ToString(),
-                Username = row["Username"].ToString()
-            };
+            // Build the right subclass of User for this account's role.
+            User user;
+            if (row["Role"].ToString() == "Admin")
+                user = new Admin();
+            else
+                user = new Student();
+
+            user.UserID = Convert.ToInt32(row["UserID"]);
+            user.FullName = row["FullName"].ToString();
+            user.Username = row["Username"].ToString();
 
             this.Hide();
-            var main = new frmMain(admin);
-            main.FormClosed += (s, args) => this.Close();
-            main.Show();
+
+            // Polymorphism: GetRole() returns a different value for each subclass,
+            // and decides which screen opens.
+            if (user.GetRole() == "Admin")
+            {
+                var main = new frmMain((Admin)user);
+                main.FormClosed += (s, args) => OnMainClosed(main.LoggedOut);
+                main.Show();
+            }
+            else
+            {
+                var portal = new frmStudentPortal((Student)user);
+                portal.FormClosed += (s, args) => OnMainClosed(portal.LoggedOut);
+                portal.Show();
+            }
+        }
+
+        // Logout returns to the login screen; closing the window with X exits the app.
+        private void OnMainClosed(bool loggedOut)
+        {
+            if (loggedOut)
+            {
+                txtUsername.Clear();
+                txtPassword.Clear();
+                lblStatus.Text = "";
+                this.Show();
+                txtUsername.Focus();
+            }
+            else
+            {
+                this.Close();
+            }
         }
 
         private void txtPassword_KeyDown(object sender, KeyEventArgs e)

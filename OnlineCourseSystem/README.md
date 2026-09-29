@@ -8,7 +8,7 @@ This document explains what the project does, how it's built, and how each of yo
 
 A C# Windows Forms desktop app for an admin to manage an online IT course business: courses, categories, students, instructors, enrollments, and payments — all stored in a SQL Server database.
 
-**Login is Admin-only for now.** Only one role logs into this app (Admin). Students and Instructors exist as data records the Admin manages, not as separate logins. This was a deliberate scope decision given the deadline, not an oversight — it still fully demonstrates the OOP requirements (see Section 3).
+**Two roles sign in: Admin and Student.** The login screen checks the account's role and opens either the Admin dashboard or the Student portal. Instructors exist as data records the Admin manages; they do not sign in. Payment in the student portal is simulated (no real payment gateway).
 
 ---
 
@@ -22,7 +22,8 @@ A C# Windows Forms desktop app for an admin to manage an online IT course busine
 | Course management (insert, update, delete, search) | ✅ Done |
 | Category management (insert, update, delete, search) | ✅ Done |
 | Enrollment + Payment management (insert, update, delete, search) | ✅ Done |
-| Student / Instructor view | 🔲 Depends on team decision — may end up read-only |
+| Student / Instructor management (Admin side) | ✅ Done |
+| Student portal (browse/search, purchase, my courses, lessons) | ✅ Done |
 | UML class diagram | 🟡 Mostly done, small cleanup left |
 | **Book (Word/PDF)** | 🔲 **Assigned to teammates** |
 | **Slides (PowerPoint/PDF)** | 🔲 **Assigned to teammates** |
@@ -34,7 +35,7 @@ A C# Windows Forms desktop app for an admin to manage an online IT course busine
 
 - **Abstraction:** `User` is an abstract class with an abstract `GetRole()` method.
 - **Inheritance:** `Student`, `Instructor`, and `Admin` all extend `User`.
-- **Polymorphism:** each subclass overrides `GetRole()` differently.
+- **Polymorphism:** each subclass overrides `GetRole()` differently, and the login screen uses it to decide which screen to open (Admin dashboard or Student portal).
 - **Encapsulation:** `Course.Price` is a private field behind a property that rejects negative values.
 - **Interfaces:** `IRepository<T>` is implemented by `CourseRepository` and `CategoryRepository`, showing the same contract reused across different entities.
 - **Composition/Association:** `Enrollment` and `Payment` are a 1-to-1 pair (an enrollment isn't valid without its payment); `Course` has many `Lesson`s.
@@ -49,7 +50,7 @@ The UML diagram (in the project files) shows all of this visually — that diagr
 OnlineCourseSystem/
 ├── Models/       → Plain classes matching the UML (User, Student, Course, Enrollment...)
 ├── Data/         → Everything that talks to SQL Server (one *Repository.cs per entity)
-├── Forms/        → Every screen (frmLogin, frmMain, frmCourse, frmCategory, frmEnrollment)
+├── Forms/        → Every screen (frmLogin, frmMain, frmCourse, frmCategory, frmEnrollment, frmPerson, frmStudentPortal)
 ├── Program.cs    → App entry point, starts at the Login screen
 ```
 
@@ -85,16 +86,17 @@ Find your server name from the SSMS connection window you used in Step 3 — it'
 ### Step 5 — Run it
 Open the `.sln` file in Visual Studio, press **F5**.
 
-**Test login:**
-- Username: `admin01`
-- Password: `admin123`
+**Test logins:**
+- Admin: `admin01` / `admin123`
+- Student: `student01` / `student123` (also student02 ... student06, same password pattern)
 
 ### Step 6 — Try everything
 - Add / edit / delete / search a course
 - Add / edit / delete / search a category
 - Add an enrollment (pick a student + course, confirm the price auto-fills), then edit its status, then delete it
 - Click **Back** on each form to confirm it returns to the dashboard
-- Click **Logout**
+- Click **Logout** (it returns to the login screen)
+- Sign in as a student: browse and search courses, purchase one, open **My Courses**, click the course to see its lessons. Try purchasing the same course twice — it should be rejected.
 
 If something doesn't connect, it's almost always the server name in `DbHelper.cs` — double check it matches your own SSMS connection.
 
@@ -120,8 +122,8 @@ Given the timeline, **Git is worth the 10 minutes of setup** — it avoids the e
 
 ## 7. Questions your teammates will likely ask
 
-**"Why can't students/instructors log in?"**
-Scope decision to fit the deadline. They still exist as real classes and database records; only their own login screens were skipped. Mention this explicitly in the book's conclusion as a deliberate choice, not a gap.
+**"Why can't instructors log in?"**
+Scope decision to fit the deadline. Instructors exist as real classes and database records the Admin manages; only their own portal was skipped. Payment is also simulated. Mention both in the book's conclusion as deliberate choices and future extensions, not gaps.
 
 **"Why do some IDs have gaps (like Course 11 missing)?"**
 Normal — IDs are never reused once referenced by another table (Enrollments, Payments), since reusing them risks pointing old records at the wrong thing. This is standard practice in real databases.

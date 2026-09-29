@@ -27,6 +27,27 @@ namespace OnlineCourseSystem.Data
             }
         }
 
+        // Enrollments (with payment info) belonging to one student, newest first.
+        public DataTable GetByStudent(int studentId)
+        {
+            using (var conn = DbHelper.GetConnection())
+            using (var adapter = new SqlDataAdapter(@"
+                SELECT e.EnrollmentID, e.CourseID, c.CourseName, u.FullName AS Instructor,
+                       e.EnrollmentDate, e.Status, p.Amount, p.PaymentStatus
+                FROM Enrollments e
+                JOIN Courses c ON c.CourseID = e.CourseID
+                JOIN Users u   ON u.UserID   = c.InstructorID
+                LEFT JOIN Payments p ON p.EnrollmentID = e.EnrollmentID
+                WHERE e.StudentID = @sid
+                ORDER BY e.EnrollmentDate DESC, e.EnrollmentID DESC", conn))
+            {
+                adapter.SelectCommand.Parameters.AddWithValue("@sid", studentId);
+                var table = new DataTable();
+                adapter.Fill(table);
+                return table;
+            }
+        }
+
         public DataTable Search(string keyword)
         {
             string sql = SelectSql + @"
