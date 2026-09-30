@@ -37,7 +37,6 @@ namespace OnlineCourseSystem.Forms
             catch (Exception ex) { ShowError(ex); }
         }
 
-        // Selecting a course auto-fills the payment amount with that course's price.
         private void cboCourse_SelectedIndexChanged(object sender, EventArgs e)
         {
             var row = cboCourse.SelectedItem as DataRowView;
@@ -135,9 +134,6 @@ namespace OnlineCourseSystem.Forms
         {
             this.Close();
         }
-
-        // Student and Course cannot be changed once an enrollment exists,
-        // since that would effectively make it a different enrollment.
         private void dgvEnrollments_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;

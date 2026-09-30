@@ -8,7 +8,6 @@ namespace OnlineCourseSystem.Forms
     {
         private readonly Admin _currentUser;
 
-        // Set when the user clicks Logout, so the login screen knows to reappear.
         public bool LoggedOut { get; private set; }
 
         public frmMain(Admin admin)

@@ -10,9 +10,6 @@ namespace OnlineCourseSystem.Forms
     {
         private readonly PersonRepository _personRepo = new PersonRepository();
         private int _selectedId = 0;
-
-        // Which role this form starts on when opened from the dashboard.
-        // The user can still switch roles with the radio buttons once it's open.
         private readonly string _initialRole;
 
         public frmPerson(string initialRole)
@@ -87,7 +84,6 @@ namespace OnlineCourseSystem.Forms
                 if (string.IsNullOrWhiteSpace(txtFullName.Text)) throw new ArgumentException("Full name is required.");
                 if (string.IsNullOrWhiteSpace(txtUsername.Text)) throw new ArgumentException("Username is required.");
 
-                // Leave the password unchanged unless the box was filled in.
                 string newHash = string.IsNullOrWhiteSpace(txtPassword.Text)
                     ? null
                     : PasswordHelper.Hash(txtPassword.Text);
@@ -171,7 +167,7 @@ namespace OnlineCourseSystem.Forms
             txtPhone.Text = row.Cells["Phone"].Value.ToString();
             txtEmail.Text = row.Cells["Email"].Value.ToString();
             txtSpecialty.Text = row.Cells["Specialty"].Value.ToString();
-            txtPassword.Clear(); // leave blank = keep existing password on Update
+            txtPassword.Clear(); 
         }
 
         private void LoadGrid()
@@ -182,7 +178,6 @@ namespace OnlineCourseSystem.Forms
 
         private void HideIdColumns()
         {
-            // Only show the columns relevant to the currently selected role.
             bool isStudent = CurrentRole == "Student";
             if (dgvPeople.Columns["Phone"] != null) dgvPeople.Columns["Phone"].Visible = isStudent;
             if (dgvPeople.Columns["Email"] != null) dgvPeople.Columns["Email"].Visible = isStudent;

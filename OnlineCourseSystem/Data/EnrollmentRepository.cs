@@ -3,8 +3,6 @@ using System.Data.SqlClient;
 
 namespace OnlineCourseSystem.Data
 {
-    // Enrollment and Payment are a 1-to-1 pair (see the UML), so this repository
-    // manages both together in a single transaction rather than separately.
     public class EnrollmentRepository
     {
         private const string SelectSql = @"

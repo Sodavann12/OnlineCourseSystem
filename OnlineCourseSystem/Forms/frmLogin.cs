@@ -69,5 +69,10 @@ namespace OnlineCourseSystem.Forms
                 btnLogin_Click(sender, e);
             }
         }
+
+        private void frmLogin_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

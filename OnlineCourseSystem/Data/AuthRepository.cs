@@ -5,7 +5,6 @@ namespace OnlineCourseSystem.Data
 {
     public class AuthRepository
     {
-        // Returns the user's row if the username and password match an Admin account, otherwise null.
         public DataRow Login(string username, string passwordHash)
         {
             using (var conn = DbHelper.GetConnection())

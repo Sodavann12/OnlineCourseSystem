@@ -3,9 +3,6 @@ using System.Data.SqlClient;
 
 namespace OnlineCourseSystem.Data
 {
-    // Students and Instructors are both rows in the Users table (see the UML:
-    // both extend User). This repository manages either one, filtered by Role,
-    // rather than duplicating almost-identical code in two classes.
     public class PersonRepository
     {
         private const string SelectSql = @"

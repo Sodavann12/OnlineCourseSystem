@@ -30,9 +30,8 @@
             this.pnlHeader.SuspendLayout();
             this.pnlMenu.SuspendLayout();
             this.SuspendLayout();
-            //
+            
             // pnlHeader
-            //
             this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
             this.pnlHeader.Controls.Add(this.btnLogout);
             this.pnlHeader.Controls.Add(this.lblWelcome);
@@ -42,9 +41,8 @@
             this.pnlHeader.Name = "pnlHeader";
             this.pnlHeader.Size = new System.Drawing.Size(900, 64);
             this.pnlHeader.TabIndex = 0;
-            //
+            
             // btnLogout
-            //
             this.btnLogout.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnLogout.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(38)))), ((int)(((byte)(38)))));
             this.btnLogout.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -59,9 +57,8 @@
             this.btnLogout.Text = "Logout";
             this.btnLogout.UseVisualStyleBackColor = false;
             this.btnLogout.Click += new System.EventHandler(this.btnLogout_Click);
-            //
+            
             // lblWelcome
-            //
             this.lblWelcome.AutoSize = true;
             this.lblWelcome.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblWelcome.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(148)))), ((int)(((byte)(163)))), ((int)(((byte)(184)))));
@@ -70,9 +67,8 @@
             this.lblWelcome.Size = new System.Drawing.Size(120, 15);
             this.lblWelcome.TabIndex = 1;
             this.lblWelcome.Text = "Logged in as ...";
-            //
+            
             // lblTitle
-            //
             this.lblTitle.AutoSize = true;
             this.lblTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTitle.ForeColor = System.Drawing.Color.White;
@@ -81,9 +77,8 @@
             this.lblTitle.Size = new System.Drawing.Size(280, 30);
             this.lblTitle.TabIndex = 0;
             this.lblTitle.Text = "Online Course Management";
-            //
+            
             // pnlMenu
-            //
             this.pnlMenu.Controls.Add(this.btnCourses);
             this.pnlMenu.Controls.Add(this.btnCategories);
             this.pnlMenu.Controls.Add(this.btnEnrollments);
@@ -95,9 +90,8 @@
             this.pnlMenu.Padding = new System.Windows.Forms.Padding(40);
             this.pnlMenu.Size = new System.Drawing.Size(900, 536);
             this.pnlMenu.TabIndex = 1;
-            //
+            
             // btnCourses
-            //
             this.btnCourses.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(99)))), ((int)(((byte)(235)))));
             this.btnCourses.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnCourses.FlatAppearance.BorderSize = 0;
@@ -111,9 +105,8 @@
             this.btnCourses.Text = "Manage Courses";
             this.btnCourses.UseVisualStyleBackColor = false;
             this.btnCourses.Click += new System.EventHandler(this.btnCourses_Click);
-            //
+            
             // btnCategories
-            //
             this.btnCategories.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(163)))), ((int)(((byte)(74)))));
             this.btnCategories.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnCategories.FlatAppearance.BorderSize = 0;
@@ -127,9 +120,8 @@
             this.btnCategories.Text = "Manage Categories";
             this.btnCategories.UseVisualStyleBackColor = false;
             this.btnCategories.Click += new System.EventHandler(this.btnCategories_Click);
-            //
+            
             // btnEnrollments
-            //
             this.btnEnrollments.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(119)))), ((int)(((byte)(6)))));
             this.btnEnrollments.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnEnrollments.FlatAppearance.BorderSize = 0;
@@ -143,9 +135,8 @@
             this.btnEnrollments.Text = "Enrollments && Payments";
             this.btnEnrollments.UseVisualStyleBackColor = false;
             this.btnEnrollments.Click += new System.EventHandler(this.btnEnrollments_Click);
-            //
+            
             // btnInstructors
-            //
             this.btnInstructors.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(124)))), ((int)(((byte)(58)))), ((int)(((byte)(237)))));
             this.btnInstructors.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnInstructors.FlatAppearance.BorderSize = 0;
@@ -159,9 +150,8 @@
             this.btnInstructors.Text = "Manage Instructors";
             this.btnInstructors.UseVisualStyleBackColor = false;
             this.btnInstructors.Click += new System.EventHandler(this.btnInstructors_Click);
-            //
+            
             // btnStudents
-            //
             this.btnStudents.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(219)))), ((int)(((byte)(39)))), ((int)(((byte)(119)))));
             this.btnStudents.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnStudents.FlatAppearance.BorderSize = 0;
@@ -175,9 +165,8 @@
             this.btnStudents.Text = "Manage Students";
             this.btnStudents.UseVisualStyleBackColor = false;
             this.btnStudents.Click += new System.EventHandler(this.btnStudents_Click);
-            //
+            
             // frmMain
-            //
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));

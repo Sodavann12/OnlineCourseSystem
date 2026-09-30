@@ -11,7 +11,7 @@ namespace OnlineCourseSystem.Forms
     {
         private readonly CourseRepository _courseRepo = new CourseRepository();
         private readonly LookupRepository _lookupRepo = new LookupRepository();
-        private int _selectedId = 0;   // 0 means no course is selected
+        private int _selectedId = 0;   
 
         public frmCourse()
         {
@@ -36,7 +36,7 @@ namespace OnlineCourseSystem.Forms
             catch (Exception ex) { ShowError(ex); }
         }
 
-        // ---------- Add / Update / Delete ----------
+        //  Add / Update / Delete
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
@@ -96,7 +96,7 @@ namespace OnlineCourseSystem.Forms
             ClearForm();
         }
 
-        // ---------- Search ----------
+        // Search 
 
         private void btnSearch_Click(object sender, EventArgs e)
         {
@@ -117,7 +117,7 @@ namespace OnlineCourseSystem.Forms
             LoadCourses();
         }
 
-        // ---------- Grid click: copy the row into the input boxes ----------
+        //  Grid click 
 
         private void dgvCourses_CellClick(object sender, DataGridViewCellEventArgs e)
         {
@@ -132,7 +132,7 @@ namespace OnlineCourseSystem.Forms
             cboInstructor.SelectedValue = Convert.ToInt32(row.Cells["InstructorID"].Value);
         }
 
-        // ---------- Helpers ----------
+        // Helpers
 
         private void LoadCourses()
         {
@@ -163,7 +163,7 @@ namespace OnlineCourseSystem.Forms
                 CourseID = _selectedId,
                 CourseName = txtCourseName.Text.Trim(),
                 Description = txtDescription.Text.Trim(),
-                Price = price,   // the Course class rejects negative prices
+                Price = price,   
                 CategoryID = Convert.ToInt32(cboCategory.SelectedValue),
                 InstructorID = Convert.ToInt32(cboInstructor.SelectedValue)
             };

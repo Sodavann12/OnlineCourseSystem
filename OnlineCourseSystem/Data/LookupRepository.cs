@@ -20,7 +20,6 @@ namespace OnlineCourseSystem.Data
             return Query("SELECT UserID, FullName FROM Users WHERE Role = N'Student' ORDER BY FullName");
         }
 
-        // Includes Price so the Enrollment form can auto-fill the payment amount.
         public DataTable GetCoursesLookup()
         {
             return Query("SELECT CourseID, CourseName, Price FROM Courses ORDER BY CourseName");
