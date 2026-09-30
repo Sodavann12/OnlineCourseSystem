@@ -5,15 +5,13 @@ namespace OnlineCourseSystem.Data
 {
     public class AuthRepository
     {
-        // Returns the user's row (including Role) if the username and password match
-        // an Admin or Student account, otherwise null. Instructor accounts exist as
-        // records but do not sign in.
+        // Returns the user's row if the username and password match an Admin account, otherwise null.
         public DataRow Login(string username, string passwordHash)
         {
             using (var conn = DbHelper.GetConnection())
             using (var cmd = new SqlCommand(
                 "SELECT UserID, FullName, Username, Role FROM Users " +
-                "WHERE Username = @u AND PasswordHash = @p AND Role IN (N'Admin', N'Student')", conn))
+                "WHERE Username = @u AND PasswordHash = @p AND Role = N'Admin'", conn))
             {
                 cmd.Parameters.AddWithValue("@u", username);
                 cmd.Parameters.AddWithValue("@p", passwordHash);

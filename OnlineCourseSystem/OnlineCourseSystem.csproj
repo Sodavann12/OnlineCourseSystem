@@ -52,7 +52,6 @@
     <Compile Include="Data\DbHelper.cs" />
     <Compile Include="Data\EnrollmentRepository.cs" />
     <Compile Include="Data\IRepository.cs" />
-    <Compile Include="Data\LessonRepository.cs" />
     <Compile Include="Data\LookupRepository.cs" />
     <Compile Include="Data\PersonRepository.cs" />
     <Compile Include="Forms\frmCategory.cs">
@@ -66,12 +65,6 @@
     </Compile>
     <Compile Include="Forms\frmCourse.Designer.cs">
       <DependentUpon>frmCourse.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Forms\frmCourseDetail.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Forms\frmCourseDetail.Designer.cs">
-      <DependentUpon>frmCourseDetail.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\frmEnrollment.cs">
       <SubType>Form</SubType>
@@ -90,12 +83,6 @@
     </Compile>
     <Compile Include="Forms\frmPerson.Designer.cs">
       <DependentUpon>frmPerson.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Forms\frmStudentPortal.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Forms\frmStudentPortal.Designer.cs">
-      <DependentUpon>frmStudentPortal.cs</DependentUpon>
     </Compile>
     <Compile Include="frmMain.cs">
       <SubType>Form</SubType>
