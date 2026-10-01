@@ -1,28 +1,3 @@
-/* =====================================================================
-   IT Online Course Selling Management System  -  SQL Server script
-   Run the whole file in SSMS (Ctrl+A, then F5). It is safe to re-run:
-   it drops and recreates the database, so all data is reset.
-
-   UML class  ->  table
-   ---------------------------------------------------------------
-   User (abstract) + Admin + Instructor + Student  ->  Users (Role column)
-   Category    ->  Categories
-   Course      ->  Courses
-   Lesson      ->  Lessons        (deleted automatically with its Course)
-   Enrollment  ->  Enrollments
-   Payment     ->  Payments       (one payment per enrollment)
-   Review      ->  Reviews
-   EnrollmentStatus / PaymentStatus enums  ->  CHECK constraints
-
-   Sample logins (password is stored as a SHA-256 hash):
-     admin01    / admin123
-     teacher01  / teacher123   (teacher02, teacher03 the same)
-     student01  / student123   (student01 ... student06 the same)
-
-   C# side: hash the typed password the same way before comparing:
-     Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(password)))
-   ===================================================================== */
-
 USE master;
 GO
 
@@ -39,12 +14,6 @@ GO
 USE OnlineCourseDB;
 GO
 
-/* ---------------------------------------------------------------------
-   1. TABLES
-   --------------------------------------------------------------------- */
-
--- One table for the abstract User and its three subclasses.
--- Phone/Email are used by Student, Specialty by Instructor (NULL otherwise).
 CREATE TABLE Users (
     UserID        INT IDENTITY(1,1) CONSTRAINT PK_Users PRIMARY KEY,
     FullName      NVARCHAR(100) NOT NULL,
@@ -74,7 +43,6 @@ CREATE TABLE Courses (
 );
 GO
 
--- Composition: a lesson cannot exist without its course.
 CREATE TABLE Lessons (
     LessonID      INT IDENTITY(1,1) CONSTRAINT PK_Lessons PRIMARY KEY,
     Title         NVARCHAR(150)  NOT NULL,
@@ -92,11 +60,10 @@ CREATE TABLE Enrollments (
     EnrollmentDate  DATETIME NOT NULL CONSTRAINT DF_Enrollments_Date DEFAULT (GETDATE()),
     Status          NVARCHAR(20) NOT NULL CONSTRAINT DF_Enrollments_Status DEFAULT (N'Pending')
                     CONSTRAINT CK_Enrollments_Status CHECK (Status IN (N'Pending', N'Active', N'Cancelled')),
-    CONSTRAINT UQ_Enrollments_Student_Course UNIQUE (StudentID, CourseID)   -- no double purchase
+    CONSTRAINT UQ_Enrollments_Student_Course UNIQUE (StudentID, CourseID)  
 );
 GO
 
--- UNIQUE on EnrollmentID gives the 1-to-1 link Enrollment - Payment.
 CREATE TABLE Payments (
     PaymentID       INT IDENTITY(1,1) CONSTRAINT PK_Payments PRIMARY KEY,
     EnrollmentID    INT NOT NULL,
@@ -115,17 +82,10 @@ CREATE TABLE Reviews (
     CourseID      INT NOT NULL CONSTRAINT FK_Reviews_Course  REFERENCES Courses(CourseID),
     Rating        INT NOT NULL CONSTRAINT CK_Reviews_Rating CHECK (Rating BETWEEN 1 AND 5),
     Comment       NVARCHAR(500) NULL,
-    CONSTRAINT UQ_Reviews_Student_Course UNIQUE (StudentID, CourseID)       -- one review per course
+    CONSTRAINT UQ_Reviews_Student_Course UNIQUE (StudentID, CourseID)       
 );
 GO
 
-/* ---------------------------------------------------------------------
-   2. SAMPLE DATA
-   The database was just created, so identity values start at 1 and the
-   numeric IDs below are predictable.
-   --------------------------------------------------------------------- */
-
--- Users: 1 = admin, 2-4 = instructors, 5-10 = students
 INSERT INTO Users (FullName, Username, PasswordHash, Role, Phone, Email, Specialty) VALUES
 (N'System Admin',    N'admin01',   CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'admin123'),   2), N'Admin',      NULL,          NULL,                     NULL),
 (N'Chan Sophea',     N'teacher01', CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'teacher123'), 2), N'Instructor', N'012 111 222', N'sophea@example.com',    N'Web Development'),
@@ -140,15 +100,14 @@ INSERT INTO Users (FullName, Username, PasswordHash, Role, Phone, Email, Special
 GO
 
 INSERT INTO Categories (CategoryName) VALUES
-(N'Web Development'),          -- 1
-(N'Mobile Development'),       -- 2
-(N'Database'),                 -- 3
-(N'Networking'),               -- 4
-(N'Programming Fundamentals'), -- 5
-(N'Cyber Security');           -- 6
+(N'Web Development'),          
+(N'Mobile Development'),       
+(N'Database'),                 
+(N'Networking'),               
+(N'Programming Fundamentals'),
+(N'Cyber Security');           
 GO
 
--- Courses: (name, description, price, InstructorID, CategoryID)
 INSERT INTO Courses (CourseName, Description, Price, InstructorID, CategoryID) VALUES
 (N'HTML, CSS and JavaScript Basics',  N'Build your first responsive websites from scratch.',           29.99, 2, 1), -- 1
 (N'Vue.js for Beginners',             N'Components, routing and state management with Vue 3.',         39.99, 2, 1), -- 2
@@ -162,7 +121,6 @@ INSERT INTO Courses (CourseName, Description, Price, InstructorID, CategoryID) V
 (N'Python Programming',               N'Python syntax, functions, files and small projects.',          29.99, 3, 5); -- 10
 GO
 
--- Lessons: (title, content, CourseID, VideoUrl)
 INSERT INTO Lessons (Title, Content, CourseID, VideoUrl) VALUES
 (N'Introduction to HTML',       N'Tags, elements and page structure.',      1, N'https://example.com/videos/html-01'),
 (N'Styling with CSS',           N'Selectors, box model and flexbox.',       1, N'https://example.com/videos/html-02'),
@@ -183,23 +141,21 @@ INSERT INTO Lessons (Title, Content, CourseID, VideoUrl) VALUES
 (N'Python Setup and Syntax',    N'Install Python and write your first script.', 10, N'https://example.com/videos/py-01');
 GO
 
--- Enrollments: (StudentID, CourseID, date, status)
 INSERT INTO Enrollments (StudentID, CourseID, EnrollmentDate, Status) VALUES
-(5, 1,  '2026-08-03', N'Active'),     -- 1
-(5, 4,  '2026-08-10', N'Active'),     -- 2
-(6, 1,  '2026-08-12', N'Active'),     -- 3
-(6, 2,  '2026-09-15', N'Pending'),    -- 4
-(7, 6,  '2026-08-18', N'Active'),     -- 5
-(7, 4,  '2026-08-25', N'Active'),     -- 6
-(8, 2,  '2026-08-28', N'Active'),     -- 7
-(8, 8,  '2026-09-02', N'Cancelled'),  -- 8
-(9, 6,  '2026-09-16', N'Pending'),    -- 9
-(9, 10, '2026-09-05', N'Active'),     -- 10
-(10, 7, '2026-09-08', N'Active'),     -- 11
-(10, 1, '2026-09-10', N'Active');     -- 12
+(5, 1,  '2026-08-03', N'Active'),     
+(5, 4,  '2026-08-10', N'Active'),     
+(6, 1,  '2026-08-12', N'Active'),     
+(6, 2,  '2026-09-15', N'Pending'),    
+(7, 6,  '2026-08-18', N'Active'),     
+(7, 4,  '2026-08-25', N'Active'),     
+(8, 2,  '2026-08-28', N'Active'),     
+(8, 8,  '2026-09-02', N'Cancelled'),  
+(9, 6,  '2026-09-16', N'Pending'),    
+(9, 10, '2026-09-05', N'Active'),     
+(10, 7, '2026-09-08', N'Active'),     
+(10, 1, '2026-09-10', N'Active');     
 GO
 
--- Payments: (EnrollmentID, Amount, date, status). Amount = course price.
 INSERT INTO Payments (EnrollmentID, Amount, PaymentDate, PaymentStatus) VALUES
 (1,  29.99, '2026-08-03', N'Paid'),
 (2,  34.99, '2026-08-10', N'Paid'),
@@ -215,7 +171,6 @@ INSERT INTO Payments (EnrollmentID, Amount, PaymentDate, PaymentStatus) VALUES
 (12, 29.99, '2026-09-10', N'Paid');
 GO
 
--- Reviews: (StudentID, CourseID, rating, comment) - only from students who are enrolled
 INSERT INTO Reviews (StudentID, CourseID, Rating, Comment) VALUES
 (5, 1, 5, N'Very clear for beginners.'),
 (5, 4, 4, N'Good examples, I wanted more exercises.'),
@@ -225,36 +180,6 @@ INSERT INTO Reviews (StudentID, CourseID, Rating, Comment) VALUES
 (10, 7, 5, N'Flutter made simple.');
 GO
 
-/* ---------------------------------------------------------------------
-   3. HANDY QUERIES  (copy the SQL text into your C# code with parameters)
-   --------------------------------------------------------------------- */
-
-/* Login check
-   SELECT UserID, FullName, Role FROM Users
-   WHERE Username = @username AND PasswordHash = @passwordHash;
-
-   Search courses by name or category
-   SELECT c.CourseID, c.CourseName, c.Price, cat.CategoryName, u.FullName AS Instructor
-   FROM Courses c
-   JOIN Categories cat ON cat.CategoryID = c.CategoryID
-   JOIN Users u        ON u.UserID       = c.InstructorID
-   WHERE c.CourseName LIKE '%' + @keyword + '%' OR cat.CategoryName LIKE '%' + @keyword + '%';
-
-   Courses a student is enrolled in
-   SELECT c.CourseName, e.EnrollmentDate, e.Status
-   FROM Enrollments e JOIN Courses c ON c.CourseID = e.CourseID
-   WHERE e.StudentID = @studentId;
-
-   Revenue per course (paid only)
-   SELECT c.CourseName, SUM(p.Amount) AS Revenue
-   FROM Payments p
-   JOIN Enrollments e ON e.EnrollmentID = p.EnrollmentID
-   JOIN Courses c     ON c.CourseID     = e.CourseID
-   WHERE p.PaymentStatus = N'Paid'
-   GROUP BY c.CourseName ORDER BY Revenue DESC;
-*/
-
--- Quick check: row counts (expected 10, 6, 10, 17, 12, 12, 6)
 SELECT
     (SELECT COUNT(*) FROM Users)       AS Users,
     (SELECT COUNT(*) FROM Categories)  AS Categories,
